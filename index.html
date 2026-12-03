@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DomiSmart AI</title>
+<style>
+:root{--n:#121a2b;--n2:#1b2640;--o:#e8541e;--t:#3aa0a8;--c:#faf7f2;--m:#7b8294;--l:#e7e2d9;--g:#1a8f3c}
+*{box-sizing:border-box}body{margin:0;background:var(--n);color:#fff;font-family:Inter,Arial,sans-serif;min-height:100vh}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 22px;background:var(--n2)}
+.top b{font-size:20px}.top i{color:var(--o);font-style:normal}
+.tabs button{background:none;border:1px solid #38466b;color:#cbd2e0;padding:9px 16px;border-radius:20px;margin-left:6px;cursor:pointer;font-weight:700}
+.tabs button.on{background:var(--o);border-color:var(--o);color:#fff}
+main{padding:22px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.info{max-width:300px}.info h2{margin:0 0 8px}.info p{color:#aab3c7;font-size:14px;line-height:1.5}
+.phone{width:370px;height:720px;background:var(--c);color:#1c1c1c;border:9px solid #05080f;border-radius:40px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px #0008}
+.bar{padding:14px 16px 10px;border-bottom:3px solid var(--o);font-weight:800;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.scr{flex:1;overflow:auto;padding:14px}
+.nav{display:flex;border-top:1px solid var(--l);background:#fff}.nav a{flex:1;text-align:center;padding:10px 0;font-size:12px;color:var(--m);cursor:pointer}.nav a.on{color:var(--o);font-weight:800}
+.card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.card.blk{display:block}.ph{width:58px;height:58px;border-radius:12px;background:#f3e3d3;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.g{flex:1}.sub{color:var(--m);font-size:12px}.pr{color:var(--o);font-weight:800}
+.btn{display:block;width:100%;border:0;background:var(--o);color:#fff;font-weight:800;padding:13px;border-radius:12px;cursor:pointer;font-size:14px;text-align:center;margin-top:6px}
+.btn.t{background:var(--t)}.btn.o{background:#fff;color:var(--o);border:1px solid var(--o)}.btn.s{width:auto;display:inline-block;padding:8px 14px;margin:0}
+.pl{width:32px;height:32px;border-radius:50%;border:0;background:var(--o);color:#fff;font-size:18px;cursor:pointer}
+.row{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}.tot{border-top:1px solid var(--l);margin-top:6px;padding-top:9px;font-weight:800}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:800;background:#fff1ea;color:var(--o)}.pill.ok{background:#e6f6ea;color:var(--g)}
+select,input{width:100%;padding:11px;border:1px solid var(--l);border-radius:10px;margin:4px 0 10px;font-size:14px;background:#fff}
+.eta{background:#fff1ea;border-radius:14px;padding:14px;text-align:center;margin:10px 0}.eta b{font-size:26px;color:var(--o)}
+.st{list-style:none;padding:0;margin:8px 0}.st li{padding:8px 0 8px 28px;position:relative;color:var(--m);font-size:14px}
+.st li:before{content:"";position:absolute;left:3px;top:10px;width:13px;height:13px;border-radius:50%;border:2px solid var(--l)}.st li.d{color:#1c1c1c}.st li.d:before{background:var(--t);border-color:var(--t)}
+.hero{background:#f3e3d3;border-radius:16px;padding:16px;margin:10px 0;text-align:center;font-size:44px}
+.map{width:100%;background:#e3ebe3;border-radius:12px}
+/* admin */
+.adm{width:min(1000px,100%);background:var(--c);color:#1c1c1c;border-radius:28px;display:flex;overflow:hidden;min-height:560px}
+.side{width:190px;background:var(--n2);color:#cbd2e0;padding:22px 14px;flex:none}.side b{color:#fff;font-size:20px;display:block;margin-bottom:20px}
+.side div{padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:4px}.side .on{background:var(--o);color:#fff;font-weight:700}
+.body{flex:1;padding:22px;min-width:0}.body h2{margin:0 0 14px}.body h3{margin:20px 0 10px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.k,.bx{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px #0001}.k b{font-size:26px;display:block}.k span{font-size:12px;color:var(--m)}
+.two{display:grid;grid-template-columns:1.8fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:8px;border-bottom:1px solid #eee}
+.sug{background:var(--t);color:#fff;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:800}
+@media(max-width:820px){.adm{flex-direction:column}.side{width:auto}.two,.kp{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.phone{width:100%;max-width:370px}}
+</style></head><body>
+<div class="top"><b>DomiSmart <i>AI</i></b><div class="tabs" id="tabs"></div></div>
+<main id="root"></main>
+<script>
+const MENU=[{id:1,n:"Doble Smash",p:28000,e:"🍔",d:"Doble carne, cheddar y salsa especial"},{id:2,n:"Smash Bacon",p:30000,e:"🥓",d:"Carne smash, tocineta crujiente y queso"},{id:3,n:"Clásica Smash",p:26000,e:"🍔",d:"Queso, lechuga y tomate"},{id:4,n:"Papas artesanales",p:9000,e:"🍟",d:"Porción de papas fritas"}];
+const ZONAS={"Centro":[5,5],"La Primavera":[8,7],"Torcoroma":[3,8],"Las Colinas":[9,2]};
+const EST=["Pendiente","Asignado","En preparación","En camino","Entregado"],DOM=5000;
+const fresh=()=>({role:"cliente",view:"home",sel:null,drv:1,auto:false,cart:{},orders:[],next:1048,zona:"Centro",dir:"Calle 7 # 24-56",pago:"Efectivo",
+ drivers:[{id:1,n:"Andrés Torres",t:"300 111 2222",pos:[2,3],free:true},{id:2,n:"Pedro Martínez",t:"300 333 4444",pos:[7,6],free:true},{id:3,n:"Juan Rodríguez",t:"300 555 6666",pos:[9,3],free:true}]});
+let S;try{S=JSON.parse(localStorage.getItem("domismart"))||fresh()}catch(e){S=fresh()}
+const $=id=>document.getElementById(id),cop=v=>"$"+v.toLocaleString("es-CO"),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const save=()=>{try{localStorage.setItem("domismart",JSON.stringify(S))}catch(e){}},go=(k,v)=>{S[k]=v;draw()};
+const ord=id=>S.orders.find(o=>o.id==id),drv=id=>S.drivers.find(d=>d.id==id);
+const sugerir=o=>S.drivers.filter(d=>d.free).sort((a,b)=>dist(a.pos,o.pos)-dist(b.pos,o.pos))[0];
+function asignar(o,d){d=d||sugerir(o);if(!d)return;o.driver=d.id;o.state="Asignado";o.km=+dist(d.pos,o.pos).toFixed(1);o.min=Math.round(o.km/30*60+8);d.free=false}
+function pendientes(){S.orders.filter(o=>o.state=="Pendiente").forEach(o=>{if(S.auto)asignar(o)})}
+function avanzar(id){const o=ord(id),i=EST.indexOf(o.state);if(i<1||i>=4)return;o.state=EST[i+1];
+ if(o.state=="Entregado"){const d=drv(o.driver);d.free=true;d.pos=o.pos;pendientes()}draw()}
+function add(id,q){S.cart[id]=(S.cart[id]||0)+q;if(S.cart[id]<=0)delete S.cart[id];draw()}
+const cartRows=()=>Object.entries(S.cart).map(([k,q])=>({...MENU.find(m=>m.id==k),q}));
+const sub=()=>cartRows().reduce((s,r)=>s+r.p*r.q,0),nCart=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+function pagar(){S.dir=$("dir").value||S.dir;S.zona=$("zona").value;S.pago=$("pago").value;
+ const o={id:S.next++,items:cartRows().map(r=>({n:r.n,q:r.q,p:r.p})),total:sub()+DOM,pago:S.pago,dir:S.dir+" ("+S.zona+")",pos:ZONAS[S.zona],state:"Pendiente",driver:null,km:0,min:0,hora:new Date().toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"})};
+ S.orders.push(o);S.cart={};if(S.auto)asignar(o);S.sel=o.id;S.view="track";draw()}
+function demo(){["La Primavera","Torcoroma","Las Colinas","Centro"].forEach(z=>{const o={id:S.next++,items:[{n:"Doble Smash",q:1,p:28000}],total:33000,pago:"Efectivo",dir:"Pedido demo ("+z+")",pos:ZONAS[z],state:"Pendiente",driver:null,km:0,min:0,hora:"—"};S.orders.push(o);if(S.auto)asignar(o)});draw()}
+const reset=()=>{if(confirm("¿Reiniciar la demostración?")){S=fresh();draw()}};
+function mapa(){let g="";for(let i=0;i<=10;i++)g+=`<line x1="${i*30}" y1="0" x2="${i*30}" y2="200" stroke="#c6d2c6"/><line x1="0" y1="${i*20}" x2="300" y2="${i*20}" stroke="#c6d2c6"/>`;
+ S.orders.filter(o=>o.state!="Entregado").forEach(o=>{const d=drv(o.driver);if(d)g+=`<line x1="${d.pos[0]*30}" y1="${d.pos[1]*20}" x2="${o.pos[0]*30}" y2="${o.pos[1]*20}" stroke="#e8541e" stroke-width="2" stroke-dasharray="4"/>`;
+  g+=`<circle cx="${o.pos[0]*30}" cy="${o.pos[1]*20}" r="7" fill="#e8541e"/><text x="${o.pos[0]*30+9}" y="${o.pos[1]*20+4}" font-size="10" fill="#222">#${o.id}</text>`});
+ S.drivers.forEach(d=>g+=`<circle cx="${d.pos[0]*30}" cy="${d.pos[1]*20}" r="7" fill="${d.free?"#3aa0a8":"#121a2b"}"/><text x="${d.pos[0]*30+9}" y="${d.pos[1]*20-6}" font-size="10" fill="#222">${d.n.split(" ")[0]}</text>`);
+ return `<svg class="map" viewBox="0 0 300 200">${g}</svg>`}
+const phone=(t,b,nav)=>`<div class="phone"><div class="bar"><span>DomiSmart</span><span class="sub">${t}</span></div><div class="scr">${b}</div>${nav||""}</div>`;
+const info=(t,p)=>`<div class="info"><h2>${t}</h2><p>${p}</p><button class="btn o s" onclick="reset()">Reiniciar demo</button></div>`;
+function cliente(){const v=S.view,o=ord(S.sel);let b="";
+ if(v=="home"){b=`<h3 style="margin:0">Hola, Valentina 👋</h3><div class="sub">¿Qué se te antoja hoy? · Ocaña</div><div class="hero">🍔</div><b>Burger Lab</b> <span class="sub">Hamburguesas · 25–35 min</span><p><span class="pill">POPULAR</span> <b>Favoritos del menú</b></p>`+
+  MENU.map(m=>`<div class="card"><div class="ph">${m.e}</div><div class="g"><b>${m.n}</b><div class="sub">${m.d}</div><div class="pr">${cop(m.p)}</div></div><button class="pl" onclick="add(${m.id},1)">+</button></div>`).join("")+(nCart()?`<button class="btn" onclick="go('view','cart')">Ver carrito (${nCart()})</button>`:"")}
+ if(v=="cart"){const r=cartRows();b=`<h3 style="margin-top:0">Tu carrito</h3>`+(r.length?r.map(x=>`<div class="card"><div class="g"><b>${x.n}</b><div class="pr">${cop(x.p)}</div></div><button class="pl" onclick="add(${x.id},-1)">−</button><b>${x.q}</b><button class="pl" onclick="add(${x.id},1)">+</button></div>`).join("")+
+  `<div class="card blk"><label class="sub">Dirección de entrega</label><input id="dir" value="${S.dir}"><label class="sub">Barrio / zona</label><select id="zona">${Object.keys(ZONAS).map(z=>`<option ${z==S.zona?"selected":""}>${z}</option>`).join("")}</select><label class="sub">Método de pago</label><select id="pago">${["Efectivo","Tarjeta de crédito","Transferencia"].map(z=>`<option>${z}</option>`).join("")}</select></div>
+  <div class="row"><span>Productos</span><span>${cop(sub())}</span></div><div class="row"><span>Domicilio</span><span>${cop(DOM)}</span></div><div class="row tot"><span>Total</span><span>${cop(sub()+DOM)}</span></div><button class="btn" onclick="pagar()">CONFIRMAR PEDIDO</button>`:`<p class="sub">Tu carrito está vacío.</p>`)}
+ if(v=="track"&&o){const i=EST.indexOf(o.state);b=`<h3 style="margin:0">${o.state=="Entregado"?"¡Tu pedido llegó! 🎉":o.state=="Pendiente"?"Esperando asignación…":"Tu pedido va en camino"}</h3><div class="sub">Pedido #${o.id} · ${o.dir}</div>`+
+  (o.driver?`<div class="eta">Llega aproximadamente en<br><b>${o.min} min</b><div class="sub">Domiciliario a ${o.km} km</div></div><div class="card"><div class="ph">🛵</div><div class="g"><b>${drv(o.driver).n}</b><div class="sub">📞 ${drv(o.driver).t}</div></div></div>`:`<div class="eta">El administrador confirmará un domiciliario cercano.</div>`)+
+  `<b>Estado del pedido</b><ul class="st">${["Pedido confirmado","Preparando en restaurante","Domiciliario en camino","Entregado"].map((t,k)=>`<li class="${i>=k+1||k==0?"d":""}">${t}</li>`).join("")}</ul>`+
+  (o.state!="Pendiente"&&o.state!="Entregado"?`<button class="btn o" onclick="avanzar(${o.id})">Simular siguiente estado</button>`:"")}
+ if(v=="orders"){b=`<h3 style="margin-top:0">Mis pedidos</h3>`+([...S.orders].reverse().map(x=>`<div class="card" onclick="S.sel=${x.id};go('view','track')" style="cursor:pointer"><div class="g"><b>#${x.id}</b> <span class="pill ${x.state=="Entregado"?"ok":""}">${x.state}</span><div class="sub">${x.hora}</div></div><b>${cop(x.total)}</b></div>`).join("")||`<p class="sub">Aún no tienes pedidos.</p>`)}
+ const nav=`<div class="nav">${[["home","🏠","Inicio"],["cart","🛒","Carrito"],["orders","🧾","Pedidos"]].map(([k,e,t])=>`<a class="${v==k?"on":""}" onclick="go('view','${k}')">${e}<br>${t}</a>`).join("")}</div>`;
+ return info("Cliente","Descubre el menú, arma el carrito, confirma el pedido y sigue su estado. Es el primer perfil de la propuesta.")+phone("Cliente",b,nav)}
+function domiciliario(){const d=drv(S.drv),o=S.orders.find(x=>x.driver==d.id&&x.state!="Entregado");
+ const b=`<h3 style="margin:0">Panel del domiciliario</h3><div style="margin:10px 0">${S.drivers.map(x=>`<button class="btn s ${x.id==d.id?"":"o"}" onclick="go('drv',${x.id})">${x.n.split(" ")[0]}</button> `).join("")}</div>
+ <div class="card blk"><div class="sub">Estado de disponibilidad</div><b style="color:${d.free?"var(--g)":"var(--o)"}">● ${d.free?"Disponible":"Ocupado"}</b></div>`+
+ (o?`<b>Nuevo servicio asignado</b><div class="card blk"><b>Pedido #${o.id}</b> <span class="pill">${o.state}</span><div class="sub" style="margin:6px 0">Recoger en Burger Lab<br>Entregar en ${o.dir}</div></div><div class="sub" style="text-align:center">Ruta sugerida · GPS · ${o.km} km · ~${o.min} min</div>`+
+  (o.state=="Asignado"?`<button class="btn" onclick="avanzar(${o.id})">ACEPTAR SERVICIO</button>`:o.state=="En preparación"?`<button class="btn" onclick="avanzar(${o.id})">YA RECOGÍ EL PEDIDO</button>`:`<button class="btn t" onclick="avanzar(${o.id})">MARCAR COMO ENTREGADO</button>`):`<p class="sub">Sin servicios por ahora. Cuando el administrador confirme una asignación, aparecerá aquí.</p>`);
+ return info("Domiciliario","Cambia de conductor arriba, acepta el servicio asignado y avanza el pedido hasta la entrega. El cliente ve el cambio al instante.")+phone("Domiciliario",b)}
+function admin(){const O=S.orders,pend=O.filter(o=>o.state=="Pendiente"),ult=[...O].reverse().find(o=>o.driver),p0=pend[0],sg=p0&&sugerir(p0);
+ const ia=p0?(sg?`<span class="sug">SUGERENCIA</span><p><b>Pedido #${p0.id}</b><br>Domiciliario: ${sg.n}<br>Motivo: cercanía y disponibilidad<br>Distancia: ${dist(sg.pos,p0.pos).toFixed(1)} km</p><button class="btn" onclick="asignar(ord(${p0.id}));draw()">CONFIRMAR ASIGNACIÓN</button>`:`<p class="sub">Pedido #${p0.id} pendiente: no hay domiciliarios libres. Se podrá asignar al liberarse uno.</p>`):
+  (ult?`<span class="sug" style="background:var(--g)">ASIGNADO</span><p><b>Pedido #${ult.id}</b><br>Domiciliario: ${drv(ult.driver).n}<br>Motivo: cercanía y disponibilidad</p>`:`<p class="sub">Aún no hay pedidos. Crea uno como cliente o carga el ejemplo.</p>`);
+ return `<div class="adm"><div class="side"><b>DomiSmart</b><div class="on">Resumen</div><div>Pedidos</div><div>Domiciliarios</div><div>Mapa en vivo</div><div style="margin-top:20px;font-size:12px"><label><input type="checkbox" style="width:auto;margin:0 6px 0 0" ${S.auto?"checked":""} onchange="S.auto=this.checked;pendientes();draw()">Asignación automática</label></div></div>
+ <div class="body"><h2>Resumen de operación</h2><div class="kp"><div class="k"><b style="color:var(--o)">${O.length}</b><span>Pedidos hoy</span></div><div class="k"><b style="color:var(--t)">${O.filter(o=>o.state=="En camino").length}</b><span>En camino</span></div><div class="k"><b style="color:var(--g)">${S.drivers.filter(d=>d.free).length}</b><span>Repartidores libres</span></div><div class="k"><b>${cop(O.reduce((s,o)=>s+o.total,0))}</b><span>Ventas estimadas</span></div></div>
+ <div class="two"><div class="bx"><b>MAPA DE ENTREGAS EN VIVO</b><div style="margin-top:8px">${mapa()}</div><div class="sub">🟠 Pedido · 🟦 Conductor libre · ⬛ Ocupado</div></div><div class="bx"><b>Asignación sugerida por IA</b><br><br>${ia}<div class="sub">El administrador revisa y confirma; la IA no reemplaza la supervisión humana.</div></div></div>
+ <h3>Pedidos <button class="btn o s" style="float:right" onclick="demo()">Cargar pedidos de ejemplo</button></h3><div class="bx"><table><tr><th>#</th><th>Destino</th><th>Estado</th><th>Conductor</th><th>Total</th></tr>${[...O].reverse().map(o=>`<tr><td>${o.id}</td><td>${o.dir}</td><td><span class="pill ${o.state=="Entregado"?"ok":""}">${o.state}</span></td><td>${o.driver?drv(o.driver).n:"—"}</td><td>${cop(o.total)}</td></tr>`).join("")||`<tr><td colspan="5" class="sub">Sin pedidos todavía.</td></tr>`}</table></div>
+ <h3>Domiciliarios</h3><div class="bx"><table><tr><th>Nombre</th><th>Teléfono</th><th>Estado</th></tr>${S.drivers.map(d=>`<tr><td>${d.n}</td><td>${d.t}</td><td><span class="pill ${d.free?"ok":""}">${d.free?"Disponible":"Ocupado"}</span></td></tr>`).join("")}</table></div></div></div>`}
+function draw(){$("tabs").innerHTML=[["cliente","Cliente"],["domiciliario","Domiciliario"],["admin","Administrador"]].map(([k,t])=>`<button class="${S.role==k?"on":""}" onclick="go('role','${k}')">${t}</button>`).join("");
+ $("root").innerHTML=({cliente,domiciliario,admin})[S.role]();save()}
+draw();
+</script></body></html>
